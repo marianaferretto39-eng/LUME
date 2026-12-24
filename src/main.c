@@ -20,12 +20,13 @@
 // Leituras X, Y, Z de cada posicao. Para recalibrar, mudar so esta tabela.
 enum { REPOUSO, ESQUERDA, DIREITA, CIMA_LEVE, CIMA_TOTAL, BAIXO_TOTAL, N_POS, NENHUMA = -1 };
 static const float POSICOES[N_POS][3] = {
-    {-0.05f, -1.02f, -0.18f},   // repouso
-    {-0.09f, -0.75f, -0.79f},   // esquerda
-    { 0.19f, -0.85f,  0.42f},   // direita
-    { 0.46f, -0.92f, -0.16f},   // cima leve
-    { 0.70f, -0.73f, -0.20f},   // cima total
-    {-0.82f, -0.40f, -0.34f},   // baixo total
+    {0.15f, -1.02f, -0.13f},   // repouso
+    {-0.35f, -0.94f, -0.18f},   // esquerda
+    { 0.46f, -0.92f, -0.16f},   // direita
+    { 0.19f, -0.85f,  0.42f},   // cima leve
+    { 0.15f, -0.52f, 0.78f},   // cima total
+    {-0.09f, -0.75f, -0.79f},   // baixo total
+
 };
 #define TOLERANCIA   25.0f   // graus de folga a volta de cada posicao
 #define FEEDBACK_MS  300     // aparece o ponto laranja
