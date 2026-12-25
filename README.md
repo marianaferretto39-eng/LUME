@@ -143,4 +143,4 @@ O desenvolvimento da LUME envolveu a exploração do conceito, a seleção dos c
 
 Foi utilizado o ChatGPT como apoio à investigação, ao desenvolvimento geral do projeto, à compreensão dos componentes eletrónicos e à resolução de problemas técnicos.
 
-Foi também utilizado o Claude como ferramenta de assistência ao desenvolvimento do código operacional final, incluindo a estruturação e implementação da lógica de reconhecimento dos movimentos.
+Foi também utilizado o Claude como ferramenta de assistência ao desenvolvimento do código operacional final, incluindo a estruturação e implementação da lógica de reconhecimento dos movimentos, foi utilizado para converter as imagens, explicar e implementar funções que não conheciamos, realizar calculos necessários para a temporização de algumas funções.
