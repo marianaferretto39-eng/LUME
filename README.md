@@ -1,25 +1,29 @@
-# [Nome do projeto]
+# [L.U.M.E]
 
-> [Uma frase que descreve o objeto: «Um objeto que ___ quando ___, para ___.»]
+> LUME é um dispositivo portátil de comunicação assistiva desenvolvido para pessoas não verbais ou com dificuldades na comunicação oral.
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
-**Dupla:** [Nome 1] · [Nome 2]\
-**Turma:** [TJ / TL / TM]\
+**Dupla:** Daniel Gonçalves · Mariana Ferretto  
+**Turma:** TM  
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
 
 ## a) Conceito / Motivação
 
-[Porquê este objeto? Para quem? O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
+A LUME transforma movimentos de inclinação em mensagens visuais, permitindo a pessoas com dificuldades temporárias ou permanentes de comunicação verbal expressar necessidades sem recorrer à fala.
+
+O dispositivo destina-se a utilizadores que mantenham capacidade motora suficiente para controlar a orientação de um pequeno objeto portátil.
+
+O projeto procura promover a autonomia na comunicação, permitindo que o utilizador tome a iniciativa de expressar necessidades básicas, físicas e emocionais, em vez de depender exclusivamente de perguntas realizadas por terceiros.
 
 ## b) Referências
 
-[Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
+Referências conceptuais e de design que sustentam o desenvolvimento do projeto:
 
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
+- **[Veronica Vanti & Andrei Vince / Neevel](https://neevel.org/)** — Referência conceptual para a definição da motivação e da abordagem da LUME enquanto dispositivo de comunicação assistiva.
+- **[Passakorn Kulkliang / PEBO](https://www.behance.net/gallery/255194709/PEBO)** — Referência formal para o desenvolvimento da linguagem visual da LUME, através de formas orgânicas, volumes arredondados e uma estética simples e discreta, adaptada à utilização portátil.
 
 ![Referência visual](media/referencia-01.jpg)
 
@@ -29,94 +33,114 @@
 
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
-| Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| [ex.: LDR + resistência 10 kΩ] | [1] | [o que sente] | Input |
-| [ex.: LED + resistência 220 Ω] | [1] | [o que faz] | Output |
-| [ex.: breadboard, fios, cabo USB] | [—] | [ligações e alimentação] | — |
+| Seeed XIAO ESP32-C3 | 1 | Microcontrolador responsável pelo processamento e controlo do sistema | Processamento |
+| MPU6050 | 1 | Sensor inercial que deteta a orientação e a inclinação do dispositivo | Input |
+| Ecrã TFT ST7789VW 1.28" | 1 | Apresentação visual das mensagens selecionadas | Output |
+| Bateria Li-Po 3.7V 500mAh | 1 | Alimentação portátil do dispositivo | — |
+| Módulo de alimentação / extensão | 1 | Integração do sistema de alimentação | — |
+| Protoboard de soldadura e fios | — | Interligação dos componentes eletrónicos | — |
 
-### Ligação ao computador (se existir)
+**MPU6050** — sensor inercial com acelerómetro e giroscópio de três eixos, ligado ao microcontrolador através da interface I²C. O código atual utiliza os dados do acelerómetro para reconhecer as inclinações.
 
-[Apagar esta secção se o projeto não usar o computador.]
+**Seeed XIAO ESP32-C3** — microcontrolador central responsável pela leitura do sensor, processamento dos movimentos e controlo do ecrã.
 
-| Sentido | O que circula pela porta série | Exemplo |
-|---------|--------------------------------|---------|
-| Computador → Arduino (input) | [ex.: tecla premida, volume do microfone, dados da webcam] | [o que provoca no objeto] |
-| Arduino → Computador (output) | [ex.: valor do sensor enviado com `Serial.println()`] | [o que aparece no ecrã / projetor / som] |
+**Ecrã TFT ST7789VW** — ecrã de 1.28", com resolução de 240 × 240 píxeis, ligado através da interface SPI e utilizado para apresentar as mensagens visuais.
 
-- **Sketch p5.js:** [link para o repositório]
-- **GitHub Pages:** [link para a página]
+**Bateria Li-Po (3.7V)** — fonte de alimentação portátil do dispositivo.
 
-## Esquema do circuito
+**Módulo de alimentação / extensão** — componente integrado no percurso de alimentação do circuito.
 
-[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
+### Esquema do circuito
+
+O circuito utiliza a interface I²C para a comunicação com o sensor MPU6050 e a interface SPI para a comunicação com o ecrã TFT. Todos os componentes partilham a ligação de GND.
 
 ![Esquema do circuito](media/esquema.png)
 
-| Pino do Arduino | Ligado a |
-|-----------------|----------|
-| [A0] | [sinal do LDR] |
-| [13] | [LED] |
-| 5V / GND | [alimentação] |
+| Pino da XIAO ESP32-C3 | Ligado a |
+|----------------------|----------|
+| 3V3 | VCC do ecrã e do MPU6050 |
+| GND | GND do ecrã e do MPU6050 |
+| D2 / GPIO4 | DC do ecrã |
+| D3 / GPIO5 | RST do ecrã |
+| D8 / GPIO8 | SCK do ecrã |
+| D10 / GPIO10 | SDA / MOSI do ecrã |
+| D4 / GPIO6 | SDA do MPU6050 |
+| D5 / GPIO7 | SCL do MPU6050 |
 
 ## d) MCU + Algoritmo
 
 ### Como funciona
 
-[Explicar a lógica: o que acontece no `setup()` (uma vez) e a cada volta do `loop()`. Pode ser texto, fluxograma ou pseudocódigo.]
+A LUME utiliza uma placa Seeed Studio XIAO ESP32-C3 como unidade central de processamento. O programa foi desenvolvido em linguagem C, utilizando o framework ESP-IDF.
+
+Na inicialização, a função `app_main()` configura as interfaces SPI e I²C, inicializa o ecrã TFT e estabelece a comunicação com o sensor MPU6050.
+
+Durante a execução, o microcontrolador lê continuamente os valores dos três eixos do acelerómetro, aplica uma filtragem aos dados e compara a orientação detetada com posições de referência previamente definidas.
+
+Quando uma inclinação é mantida durante o tempo de confirmação, o gesto é reconhecido e a mensagem correspondente é apresentada no ecrã. Um gesto específico permite alternar entre as duas categorias de mensagens.
 
 ```text
-SE [condição, ex.: valor do sensor < limiar]
-ENTÃO [ação, ex.: liga o LED]
-SENÃO [ação, ex.: desliga o LED]
+INICIALIZAÇÃO
+    ↓
+Configurar o ecrã e o sensor
+    ↓
+Ler os valores do acelerómetro
+    ↓
+Filtrar os valores dos eixos X, Y e Z
+    ↓
+Comparar a orientação com as posições de referência
+    ↓
+O gesto mantém-se durante o tempo de confirmação?
+    ↓
+SIM → Apresentar a mensagem correspondente
+    ↓
+NÃO → Continuar a leitura do sensor
 ```
 
 ### Calibração
 
-[Valores lidos no Serial Monitor e limiares escolhidos.]
+Foram definidas seis posições de referência para o reconhecimento dos movimentos: repouso, esquerda, direita, inclinação superior ligeira, inclinação superior total e inclinação inferior total.
 
-| Situação | Valor lido |
-|----------|-----------:|
-| [ex.: luz ambiente] | [ ] |
-| [ex.: sensor tapado] | [ ] |
-| **Limiar escolhido** | **[ ]** |
+A identificação é realizada através da comparação angular entre os valores do acelerómetro e os vetores de referência definidos no código.
+
+| Situação | Parâmetro configurado |
+|----------|----------------------:|
+| Tolerância angular | 25° |
+| Feedback visual de seleção | 300 ms |
+| Tempo de confirmação do gesto | 2000 ms |
+| Regresso ao ecrã inicial | 6000 ms |
+| Filtragem das leituras | 85% anterior / 15% atual |
 
 ### Código
 
-O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está comentado.
+O código está em [`src/main.c`](src/main.c) (projeto PlatformIO com framework ESP-IDF) e está comentado.
 
 ## e) Referências técnicas
 
-[Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
-
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado: circuito, parte do código, biblioteca…]
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado]
+- **[Seeed Studio / XIAO ESP32-C3](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/)** — Documentação da placa utilizada, incluindo características técnicas, alimentação e identificação dos pinos.
+- **[ESP-IDF Programming Guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/)** — Documentação utilizada como apoio à programação do microcontrolador e à configuração das interfaces de comunicação.
+- **[TDK InvenSense / MPU-6050](https://invensense.tdk.com/products/motion-tracking/6-axis/mpu-6050/)** — Informação técnica sobre o sensor inercial e o funcionamento do acelerómetro e giroscópio.
+- **[JOY-IT](https://joy-it.net/)** — Documentação técnica de apoio ao ecrã TFT e à sua interface de comunicação SPI.
 
 ## Registo do protótipo
 
-[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
+Fotografias do protótipo e vídeo de demonstração (máx. 60 s).
 
 ![Protótipo em uso](media/prototipo-01.jpg)
 
-**Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/`]
+**Vídeo:** [Adicionar ligação para o vídeo de demonstração]
 
 ## Processo
 
-[Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
+O desenvolvimento da LUME envolveu a exploração do conceito, a seleção dos componentes eletrónicos, a programação do sistema e a integração dos elementos num dispositivo portátil.
 
-- **Iteração 1:** [ ]
-- **Iteração 2:** [ ]
+- **Iteração 1:** Desenvolvimento inicial do conceito de comunicação assistiva através de movimentos de inclinação e definição das necessidades a representar.
+- **Iteração 2:** Experimentação com o sensor MPU6050, configuração das ligações I²C e SPI e desenvolvimento do reconhecimento das posições.
+- **Iteração 3:** Desenvolvimento do código em ESP-IDF e associação dos gestos às mensagens apresentadas no ecrã.
+- **Iteração 4:** Integração dos componentes e desenvolvimento da linguagem formal do dispositivo, procurando uma solução portátil, orgânica e discreta.
 
 ## Uso de IA
 
-[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]
+Foi utilizado o ChatGPT como apoio à investigação, ao desenvolvimento geral do projeto, à compreensão dos componentes eletrónicos e à resolução de problemas técnicos.
 
----
-
-## Como reproduzir este projeto
-
-1. Clonar o repositório e abri-lo no VSCode com a extensão **PlatformIO** (**PIO Home → Projects → Add Existing**).
-2. Montar o circuito segundo o [esquema](#esquema-do-circuito).
-3. Ligar o Arduino por USB e fazer **Upload**.
-4. Abrir o **Serial Monitor** (9600 baud) para ver os valores lidos.
-
-Guia completo: [Computação Física com Arduino](https://hacktoimprove.com/classes/Recursos/ComputacaoFisicaArduino/)
+Foi também utilizado o Claude como ferramenta de assistência ao desenvolvimento do código operacional final, incluindo a estruturação e implementação da lógica de reconhecimento dos movimentos.
