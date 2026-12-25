@@ -18,6 +18,9 @@ O dispositivo destina-se a utilizadores que mantenham capacidade motora suficien
 
 O projeto procura promover a autonomia na comunicação, permitindo que o utilizador tome a iniciativa de expressar necessidades básicas, físicas e emocionais, em vez de depender exclusivamente de perguntas realizadas por terceiros.
 
+## a.1) Nota de implementação:
+Embora o template de referência utilize Arduino Framework e o ficheiro main.cpp, a LUME foi desenvolvida com ESP-IDF, em linguagem C, através do PlatformIO. Esta adaptação deve-se à utilização da placa Seeed Studio XIAO ESP32-C3 e das respetivas bibliotecas e APIs. O código principal encontra-se em src/main.c, com inicialização através de app_main().
+
 ## b) Referências
 
 Referências conceptuais e de design que sustentam o desenvolvimento do projeto:
