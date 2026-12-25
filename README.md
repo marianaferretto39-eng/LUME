@@ -2,7 +2,7 @@
 
 > LUME é um dispositivo portátil de comunicação assistiva desenvolvido para pessoas não verbais ou com dificuldades na comunicação oral.
 
-![Fotografia principal do protótipo](media/foto-principal.jpg)
+(media/foto-principal.png)
 
 **Dupla:** Daniel Gonçalves · Mariana Ferretto  
 **Turma:** TM  
@@ -25,7 +25,7 @@ Referências conceptuais e de design que sustentam o desenvolvimento do projeto:
 - **[Veronica Vanti & Andrei Vince / Neevel](https://neevel.org/)** — Referência conceptual para a definição da motivação e da abordagem da LUME enquanto dispositivo de comunicação assistiva.
 - **[Passakorn Kulkliang / PEBO](https://www.behance.net/gallery/255194709/PEBO)** — Referência formal para o desenvolvimento da linguagem visual da LUME, através de formas orgânicas, volumes arredondados e uma estética simples e discreta, adaptada à utilização portátil.
 
-![Referência visual](media/referencia-01.jpg)
+![Referência visual](media/referencia.jpg)
 
 ## c) Inputs / Outputs
 
@@ -124,11 +124,9 @@ O código está em [`src/main.c`](src/main.c) (projeto PlatformIO com framework 
 
 ## Registo do protótipo
 
-Fotografias do protótipo e vídeo de demonstração (máx. 60 s).
+![Protótipo em uso](media/prototipo.png)
 
-![Protótipo em uso](media/prototipo-01.jpg)
-
-**Vídeo:** [Adicionar ligação para o vídeo de demonstração]
+**Vídeo:** [Demonstração da LUME](https://youtu.be/L7ln1FKAL98)
 
 ## Processo
 
