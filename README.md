@@ -79,7 +79,7 @@ Durante a execução, o microcontrolador lê continuamente os valores dos três 
 
 Quando uma inclinação é mantida durante o tempo de confirmação, o gesto é reconhecido e a mensagem correspondente é apresentada no ecrã. Um gesto específico permite alternar entre as duas categorias de mensagens.
 
-(media/funcionamento.png)
+![Funcionamento da LUME](media/funcionamento.png)
 
 ```text
 INICIALIZAÇÃO
