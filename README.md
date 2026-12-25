@@ -25,7 +25,7 @@ Referências conceptuais e de design que sustentam o desenvolvimento do projeto:
 - **[Veronica Vanti & Andrei Vince / Neevel](https://neevel.org/)** — Referência conceptual para a definição da motivação e da abordagem da LUME enquanto dispositivo de comunicação assistiva.
 - **[Passakorn Kulkliang / PEBO](https://www.behance.net/gallery/255194709/PEBO)** — Referência formal para o desenvolvimento da linguagem visual da LUME, através de formas orgânicas, volumes arredondados e uma estética simples e discreta, adaptada à utilização portátil.
 
-![Referência visual](media/referencia.jpg)
+![Referência visual](media/referencia.png)
 
 ## c) Inputs / Outputs
 
@@ -78,6 +78,8 @@ Na inicialização, a função `app_main()` configura as interfaces SPI e I²C, 
 Durante a execução, o microcontrolador lê continuamente os valores dos três eixos do acelerómetro, aplica uma filtragem aos dados e compara a orientação detetada com posições de referência previamente definidas.
 
 Quando uma inclinação é mantida durante o tempo de confirmação, o gesto é reconhecido e a mensagem correspondente é apresentada no ecrã. Um gesto específico permite alternar entre as duas categorias de mensagens.
+
+(media/funcionamento.png)
 
 ```text
 INICIALIZAÇÃO
