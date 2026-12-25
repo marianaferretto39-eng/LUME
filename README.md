@@ -2,7 +2,7 @@
 
 > LUME é um dispositivo portátil de comunicação assistiva desenvolvido para pessoas não verbais ou com dificuldades na comunicação oral.
 
-(media/foto-principal.png)
+(media/principal.png)
 
 **Dupla:** Daniel Gonçalves · Mariana Ferretto  
 **Turma:** TM  
